@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIENT NEXUS — 上海东方菁汇（集团）有限公司</title>
+<style>
+  :root {
+    --deep-blue: #0a1f3f;
+    --royal-blue: #0d2b5e;
+    --gold: #c9a84c;
+    --gold-light: #d4b86a;
+    --white: #ffffff;
+    --off-white: #f5f4f1;
+    --gray: #6b7280;
+    --light-gray: #e5e7eb;
+    --dark: #111827;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10, 31, 63, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    padding: 0 2rem;
+  }
+
+  .navbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo-main {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    white-space: nowrap;
+  }
+
+  .logo-main span { color: var(--gold); }
+
+  .logo-sub {
+    font-size: 0.62rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.2rem;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.25s;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 0.5rem 1.4rem;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    border-radius: 2px;
+    font-size: 0.85rem;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--deep-blue) !important;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .menu-toggle span {
+    width: 24px; height: 2px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(135deg, #0a1f3f 0%, #0d2b5e 30%, #0f3460 60%, #0a1f3f 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -30%;
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 12s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40%; left: -20%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 14s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.05); }
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 860px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+    border-radius: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 640px;
+    margin: 0 auto 2.8rem;
+    line-height: 1.8;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2.4rem;
+    background: var(--gold);
+    color: var(--deep-blue);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.25);
+  }
+
+  .btn-outline {
+    padding: 0.85rem 2.4rem;
+    background: transparent;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: rgba(255,255,255,0.2);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 30px;
+    background: var(--gold);
+    animation: scrollDown 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollDown {
+    0% { transform: translateY(-30px); }
+    100% { transform: translateY(50px); }
+  }
+
+  /* ===== SECTION COMMON ===== */
+  .section {
+    padding: 6rem 2rem;
+    position: relative;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 640px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--off-white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 360px;
+    background: linear-gradient(135deg, var(--deep-blue) 0%, var(--royal-blue) 50%, #0f3460 100%);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 180px; height: 180px;
+    border: 2px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+  }
+
+  .about-visual::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 220px; height: 220px;
+    border: 2px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+  }
+
+  .about-geo { text-align: center; z-index: 1; }
+
+  .about-geo-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+
+  .about-geo-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.06em;
+  }
+
+  .about-geo-sub {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .about-text h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+  }
+
+  .pillar {
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .pillar h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 0.3rem;
+  }
+
+  .pillar p {
+    font-size: 0.8rem; margin: 0;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* ===== BUSINESS ===== */
+  #business { background: var(--white); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold), #e0c46d);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(10,31,63,0.08);
+    border-color: transparent;
+  }
+
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+
+  .card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 0.8rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ===== ADVANTAGES ===== */
+  #advantages { background: var(--off-white); }
+
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .adv-item {
+    display: flex;
+    gap: 1.4rem;
+    padding: 2rem;
+    background: var(--white);
+    border-radius: 4px;
+    transition: all 0.3s;
+    align-items: flex-start;
+  }
+
+  .adv-item:hover {
+    box-shadow: 0 12px 35px rgba(10,31,63,0.06);
+    transform: translateY(-2px);
+  }
+
+  .adv-num {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--deep-blue), var(--royal-blue));
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .adv-text h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .adv-text p {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ===== ACTIVITIES ===== */
+  #activities { background: var(--white); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem; top: 0.5rem;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+  }
+
+  .timeline-year {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-item h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-item p {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: linear-gradient(135deg, #0a1f3f 0%, #0d2b5e 40%, #0f3460 100%);
+    color: var(--white);
+  }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-desc { color: rgba(255,255,255,0.6); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .contact-info .en-name {
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-detail-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-detail-value {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 2.5rem;
+  }
+
+  .contact-form h4 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+    color: var(--white);
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.04em;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    border-radius: 3px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--gold);
+    color: var(--deep-blue);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+
+  .form-submit:hover {
+    background: var(--gold-light);
+    box-shadow: 0 6px 25px rgba(201,168,76,0.2);
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #060f1f;
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-sub {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-line {
+    width: 60px; height: 1px;
+    background: rgba(201,168,76,0.3);
+    margin: 0 auto 1.5rem;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ===== BACK TO TOP ===== */
+  .back-top {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--deep-blue);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .back-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .back-top:hover {
+    background: var(--gold);
+    color: var(--deep-blue);
+    border-color: var(--gold);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .about-visual { height: 240px; }
+
+    .adv-grid { grid-template-columns: 1fr; }
+
+    .pillars { grid-template-columns: 1fr; }
+
+    .nav-links {
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(10,31,63,0.98);
+      backdrop-filter: blur(12px);
+      flex-direction: column;
+      padding: 2rem;
+      gap: 1.5rem;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-links.active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-toggle { display: flex; }
+
+    .contact-form { padding: 1.8rem; }
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 4rem 1.2rem; }
+
+    .hero h1 { font-size: 1.8rem; }
+    .hero-desc { font-size: 0.9rem; }
+
+    .cards-grid { grid-template-columns: 1fr; }
+
+    .hero-btns {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-primary, .btn-outline {
+      width: 100%;
+      text-align: center;
+      max-width: 280px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <div class="logo">
+      <div class="logo-main">ORIENT <span>NEXUS</span></div>
+      <div class="logo-sub">Shanghai Orient Nexus (Group) Corp.</div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#business">核心业务</a></li>
+      <li><a href="#activities">主要活动</a></li>
+      <li><a href="#advantages">集团优势</a></li>
+      <li><a href="#contact" class="nav-cta">合作联系</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">上海东方菁汇（集团）有限公司</div>
+    <h1>汇聚<span>东方智慧</span><br>链接<span>全球机遇</span></h1>
+    <p class="hero-sub">SHANGHAI ORIENT NEXUS (GROUP) CORPORATION</p>
+    <p class="hero-desc">
+      上海东方菁汇（集团）有限公司致力于顶尖人才服务、链接国际市场、推动多元业务协同发展，打造具有全球视野的人才集团。
+    </p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">了解更多</a>
+      <a href="#contact" class="btn-outline">联系我们</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-label">About Us</div>
+    <div class="section-title">关于我们</div>
+    <p class="section-desc">
+      立足上海、面向全球，以东方智慧驱动资源整合与产业协同，致力于成为具有国际影响力的综合性集团公司。
+    </p>
+
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-geo">
+          <div class="about-geo-icon">&#9673;</div>
+          <div class="about-geo-title">ORIENT NEXUS</div>
+          <div class="about-geo-sub">链接东方 &#183; 链动全球</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <h3>汇聚资源，创造长期价值</h3>
+        <p>
+          上海东方菁汇（集团）有限公司是一家注册于中国上海的综合性产业投资与运营集团，依托上海作为国际经济、金融、贸易、航运和科技创新中心的战略区位，围绕核心产业进行全球化布局。
+        </p>
+        <p>
+          集团以"东方智慧、资源整合、全球链接、协同发展"为核心理念，致力于在产业投资、供应链管理、科技创新服务、国际贸易及人才发展等领域实现多元业务协同，为合作伙伴与客户创造可持续的长期价值。
+        </p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <h4>愿景</h4>
+            <p>成为具有全球影响力的综合性产业投资与运营集团</p>
+          </div>
+          <div class="pillar">
+            <h4>使命</h4>
+            <p>以东方智慧链接全球资源，驱动产业协同与价值创新</p>
+          </div>
+          <div class="pillar">
+            <h4>价值观</h4>
+            <p>诚信为本、协同共进、创新驱动、全球视野</p>
+          </div>
+          <div class="pillar">
+            <h4>战略定位</h4>
+            <p>立足上海、辐射全国、链接全球的产业生态组织者</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BUSINESS ===== -->
+<section class="section" id="business">
+  <div class="section-inner">
+    <div class="section-label">Core Business</div>
+    <div class="section-title">核心业务</div>
+    <p class="section-desc">
+      集团围绕六大核心板块构建多元业务矩阵，各板块之间高效协同、互为支撑。
+    </p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">&#9878;</span>
+        <h3>产业投资与资产管理</h3>
+        <p>聚焦战略性新兴产业，进行股权投资、产业基金运营及资产管理，构建长期价值投资组合，助力区域经济转型升级。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#9733;</span>
+        <h3>国际贸易与供应链服务</h3>
+        <p>依托上海国际贸易中心和航运枢纽优势，提供大宗商品贸易、跨境供应链管理及国际物流一体化解决方案。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#9881;</span>
+        <h3>科技创新与数字化服务</h3>
+        <p>布局人工智能、大数据、物联网等前沿科技领域，为企业提供数字化转型咨询、技术开发及智慧运营服务。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#9830;</span>
+        <h3>人才发展与国际交流</h3>
+        <p>搭建国际化人才引进、培养与交流平台，提供高端猎头、人才测评、职业教育及国际人才交流合作服务。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#9745;</span>
+        <h3>企业服务与商务咨询</h3>
+        <p>为国内外企业提供公司注册、财税合规、法律咨询、市场准入及战略规划等一站式专业服务。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#9702;</span>
+        <h3>文化交流与品牌运营</h3>
+        <p>推动中外文化交流与品牌策划，提供国际展会组织、品牌战略咨询及全媒体整合营销传播服务。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVANTAGES ===== -->
+<section class="section" id="advantages">
+  <div class="section-inner">
+    <div class="section-label">Our Strengths</div>
+    <div class="section-title">集团优势</div>
+    <p class="section-desc">
+      五大核心优势构筑集团竞争壁垒，为客户和合作伙伴提供坚实保障。
+    </p>
+
+    <div class="adv-grid">
+      <div class="adv-item">
+        <div class="adv-num">01</div>
+        <div class="adv-text">
+          <h3>上海区位战略优势</h3>
+          <p>地处上海这一全球瞩目的国际经济中心，坐拥自贸试验区、国际金融中心及全球航运枢纽的政策与资源优势，辐射长三角及全国市场。</p>
+        </div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-num">02</div>
+        <div class="adv-text">
+          <h3>国际化视野与全球网络</h3>
+          <p>管理团队具备丰富的跨国运营经验，已在亚洲、欧洲、美洲等主要经济体建立起广泛的商业合作网络，为客户提供全球化的资源对接能力。</p>
+        </div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-num">03</div>
+        <div class="adv-text">
+          <h3>多元资源整合能力</h3>
+          <p>横跨金融资本、产业资源、政府关系、技术平台与人才智库，具备强大的跨领域资源调配与整合能力，实现生态化协同效应。</p>
+        </div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-num">04</div>
+        <div class="adv-text">
+          <h3>专业团队与卓越执行力</h3>
+          <p>核心成员来自国际知名投行、咨询机构、科技公司及产业龙头企业，兼具全球化视野与本土落地能力，确保项目高效交付。</p>
+        </div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-num">05</div>
+        <div class="adv-text">
+          <h3>产业协同与长期价值创造</h3>
+          <p>以产业链思维布局业务，通过投资孵化、资源嫁接、管理赋能等方式培育生态伙伴，实现可持续的长期价值共创与共赢。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACTIVITIES ===== -->
+<section class="section" id="activities">
+  <div class="section-inner">
+    <div class="section-label">Milestones</div>
+    <div class="section-title">主要活动与发展历程</div>
+    <p class="section-desc">
+      集团自成立以来，积极参与国内外重大经贸活动，持续拓展业务版图。
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <h3>集团正式揭牌成立</h3>
+        <p>上海东方菁汇（集团）有限公司在上海正式注册成立，确立产业投资、贸易服务、科技创新、人才发展四大核心战略方向，完成初始业务架构搭建。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <h3>中国国际进口博览会参会</h3>
+        <p>集团代表团参加第七届中国国际进口博览会，与多家国际企业达成战略合作意向，标志着集团国际化战略正式启动。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <h3>长三角产业协同论坛</h3>
+        <p>主办首届长三角产业协同发展论坛，邀请政府领导、行业专家及企业代表，探讨区域产业协作与创新发展路径。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <h3>全球招商与合作拓展</h3>
+        <p>全面启动全球招商计划，重点对接欧洲、中东及东南亚市场，推动跨境产业投资与国际贸易合作项目落地。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get in Touch</div>
+    <div class="section-title">合作联系</div>
+    <p class="section-desc">
+      欢迎各界伙伴与我们联系，携手共创价值、共赢未来。
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>上海东方菁汇（集团）有限公司</h3>
+        <p class="en-name">SHANGHAI ORIENT NEXUS (GROUP) CORPORATION</p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">&#9993;</div>
+          <div>
+            <div class="contact-detail-label">电子邮箱</div>
+            <div class="contact-detail-value">contact@orient-nexus.com</div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">&#9742;</div>
+          <div>
+            <div class="contact-detail-label">联系电话</div>
+            <div class="contact-detail-value">+86 21-XXXX-XXXX</div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">&#9872;</div>
+          <div>
+            <div class="contact-detail-label">公司地址</div>
+            <div class="contact-detail-value">中国上海市浦东新区陆家嘴金融贸易区</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <a href="#" class="btn-primary" style="display:inline-block;">发送商务邮件</a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h4>在线咨询</h4>
+        <div class="form-group">
+          <label>您的姓名 / 公司名称</label>
+          <input type="text" placeholder="请输入您的姓名或公司名称">
+        </div>
+        <div class="form-group">
+          <label>联系邮箱</label>
+          <input type="email" placeholder="请输入您的电子邮箱">
+        </div>
+        <div class="form-group">
+          <label>咨询内容</label>
+          <textarea placeholder="请简要描述您的合作意向或咨询内容..."></textarea>
+        </div>
+        <button class="form-submit" type="button">发送消息</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-logo">ORIENT <span>NEXUS</span></div>
+  <p class="footer-sub">SHANGHAI ORIENT NEXUS (GROUP) CORPORATION</p>
+  <div class="footer-line"></div>
+  <p class="footer-copy">&copy; 2025 上海东方菁汇（集团）有限公司 保留所有权利</p>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-top" id="backTop" aria-label="返回顶部">&#9650;</button>
+
+<script>
+  /* Mobile menu toggle */
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', function() {
+    navLinks.classList.toggle('active');
+  });
+
+  /* Close mobile menu on link click */
+  document.querySelectorAll('.nav-links a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  /* Back to top button */
+  const backTop = document.getElementById('backTop');
+
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 600) {
+      backTop.classList.add('visible');
+    } else {
+      backTop.classList.remove('visible');
+    }
+  });
+
+  backTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Navbar shadow on scroll */
+  const navbar = document.getElementById('navbar');
+
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      navbar.style.boxShadow = '0 2px 30px rgba(0,0,0,0.3)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
